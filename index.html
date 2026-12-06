@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07060D" />
+    <title>Xperience 3D | 3D Modeling, Product CGI &amp; Architectural Visualization</title>
+    <meta name="description" content="Photorealistic 3D product renders, architectural interiors, automotive CGI and 3D commercials by Daniel Ogbeifun Osewe at Xperience 3D." />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Xperience 3D | 3D Modeling, Product CGI &amp; Architectural Visualization" />
+    <meta property="og:description" content="Photorealistic 3D product renders, architectural interiors, automotive CGI and 3D commercials by Daniel Ogbeifun Osewe at Xperience 3D." />
+    <meta property="og:image" content="/media/posters/05-svj-unleashed.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/ClashDisplay-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Michroma-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"ProfessionalService","name":"Xperience 3D","description":"3D modeling, product visualization, architectural rendering and CGI commercial studio","founder":{"@type":"Person","name":"Daniel Ogbeifun Osewe","jobTitle":"3D Director"},"slogan":"MODEL · LIGHT · RENDER"}
+    </script>
+  </head>
+  <body>
+    <noscript><p style="color:#E6E8EE;font-family:sans-serif;padding:2rem">Xperience 3D: 3D modeling, product CGI and architectural visualization studio by Daniel Ogbeifun Osewe. Please enable JavaScript to explore the 3D showcase.</p></noscript>
+    <div id="root"><section class="section relative flex min-h-dvh flex-col justify-end pb-[12vh] pt-[var(--nav-h)]"><div class="content max-w-5xl space-y-7"><p class="eyebrow">3D Modeling · Photoreal CGI · ArchViz</p><h1 class="text-balance text-[clamp(3rem,8.6vw,8.5rem)] font-semibold md:max-w-[62vw] md:text-[clamp(3rem,6.6vw,8rem)]">Form, lit and rendered to sell.</h1><p class="max-w-xl text-lg text-chrome/75">I'm Daniel Ogbeifun Osewe. I craft clean-topology 3D models, photoreal product CGI, architectural interiors and 3D commercials.</p></div></section><div class="boot" aria-hidden="true"><svg viewBox="0 0 400 400" width="140" height="140"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C84BFF"/><stop offset=".5" stop-color="#7C3AED"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs><circle cx="200" cy="200" r="150" fill="none" stroke="url(#bg)" stroke-width="7" opacity=".35"/></svg></div></div>
+    <script>
+      (function () {
+        var d = document.documentElement, n = navigator;
+        d.classList.add("is-loading");
+        try {
+          var mem = n.deviceMemory || 8, cores = n.hardwareConcurrency || 8, save = n.connection && n.connection.saveData;
+          var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var lite = mem <= 4 || cores <= 2 || (cores <= 4 && mem < 8) || save || reduce;
+          if (/[?&]lite=1/.test(location.search)) lite = true;
+          if (/[?&]lite=0/.test(location.search)) lite = false;
+          if (lite) d.classList.add("lite");
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

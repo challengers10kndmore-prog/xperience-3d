@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+# builds
+dist/
+.vercel/
+# env files: never commit real keys
+.env
+.env.local
+.env.*.local
+# os / editor
+.DS_Store
+*.log
+# test output (screenshots worth keeping live in docs/)
+test-results/
+playwright-report/
+
+# Raw 1080p masters (web-optimized versions live in public/media/web-films/)
+public/media/3d-samples/
