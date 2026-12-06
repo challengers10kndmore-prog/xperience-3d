@@ -34,7 +34,7 @@ export function Nav({ markHidden = false }: { markHidden?: boolean }) {
         <div className="flex h-[var(--nav-h)] items-center justify-between gap-6 px-[var(--gutter)]">
           <Link to="/" aria-label="Xperience home" className="flex items-center gap-3" onClick={link("/")}>
             <span data-nav-mark-wrap style={{ opacity: markHidden ? 0 : 1 }}><span className="block h-10 w-10"><NavMark className="h-10 w-10" ref={(el) => el?.setAttribute("data-nav-mark", "")} /></span></span>
-            <span className="font-label text-[0.68rem] tracking-[0.32em]">XPERIENCE <span className="text-electric">3D</span></span>
+            <span className="whitespace-nowrap font-label text-[0.62rem] tracking-[0.24em] sm:text-[0.68rem] sm:tracking-[0.32em]">XPERIENCE <span className="text-electric">3D</span></span>
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
             {PAGES.filter((p) => p.header).map((p) => {

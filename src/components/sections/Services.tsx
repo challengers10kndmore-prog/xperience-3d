@@ -4,6 +4,7 @@ import { useSiteData } from "@/data/DataProvider";
 import type { Service } from "@/data/types";
 import { gsap, useGSAP } from "@/motion/gsap";
 import { reducedMotion } from "@/motion/useReducedMotion";
+import { mediaUrl } from "@/lib/media";
 import { LazyVideo } from "@/components/media/LazyVideo";
 import { scrollToTarget } from "@/motion/SmoothScroll";
 import { SectionHeader } from "./SectionHeader";
@@ -32,26 +33,44 @@ export function Services() {
     <section id="services" aria-labelledby="services-title" className="section py-20 md:py-32">
       <SectionHeader index="10" eyebrow="Services" title={data.settings.copy.services.headline} className="mb-16" />
       <ul ref={root} className="content grid gap-5 [perspective:1400px] sm:grid-cols-2 xl:grid-cols-4">
-        {data.services.map((s, i) => <Card key={s.id} s={s} i={i} loop={s.loop_url || data.sectionMedia[`service-${s.slug}`]?.desktop_url || null} />)}
+        {data.services.map((s, i) => {
+          const sec = data.sectionMedia[`service-${s.slug}`];
+          const fallbackPosters = ["/media/posters/01-noir-perfume.jpg", "/media/posters/03-the-monarch.jpg", "/media/posters/05-svj-unleashed.jpg", "/media/posters/02-aura-x1.jpg"];
+          const fallbackLoops = ["/media/previews/01-noir-perfume.mp4", "/media/previews/03-the-monarch.mp4", "/media/previews/05-svj-unleashed.mp4", "/media/previews/02-aura-x1.mp4"];
+          return (
+            <Card
+              key={s.id}
+              s={s}
+              i={i}
+              poster={s.poster_url || sec?.poster_url || fallbackPosters[i % fallbackPosters.length]}
+              loop={s.loop_url || sec?.desktop_url || fallbackLoops[i % fallbackLoops.length]}
+            />
+          );
+        })}
       </ul>
     </section>
   );
 }
 
-function Card({ s, i, loop }: { s: Service; i: number; loop: string | null }) {
+function Card({ s, i, poster, loop }: { s: Service; i: number; poster: string | null; loop: string | null }) {
   const ref = useRef<HTMLLIElement>(null);
   const [hoverState, setHover] = useState(false);
   const touchOn = useTouchActive(ref);
   const hover = hoverState || touchOn;
   const todo = (v?: string | null) => !v || /^todo$/i.test(v.trim());
+  const posterSrc = mediaUrl(poster);
   return (
-    <li ref={ref} data-service className="group relative flex min-h-[520px] flex-col overflow-hidden rounded-3xl border border-line bg-carbon will-change-transform"
+    <li ref={ref} data-service className="group relative flex min-h-[480px] flex-col overflow-hidden rounded-3xl border border-line bg-carbon will-change-transform"
       onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
       <div className="relative aspect-video w-full overflow-hidden bg-void">
-        {loop ? <LazyVideo src={loop} poster={s.poster_url} play={hover} autoPlayInView={false} className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
-          : <div className="media-placeholder h-full w-full opacity-70 transition duration-700 group-hover:opacity-100" style={{ animationPlayState: hover ? "running" : "paused" }} />}
-        <div className="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/20 to-transparent" />
-        <span className="timecode absolute left-4 top-4 rounded-full bg-void/75 px-2.5 py-0.5 text-xs text-magenta backdrop-blur">0{i + 1}</span>
+        {posterSrc && (
+          <img src={posterSrc} alt={s.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        )}
+        {loop && (
+          <LazyVideo src={loop} poster={poster} play={hover} autoPlayInView={false} className={`relative z-[1] h-full w-full object-cover transition duration-500 ${hover ? "opacity-100" : "opacity-0"}`} />
+        )}
+        <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-carbon via-carbon/20 to-transparent" />
+        <span className="timecode absolute left-4 top-4 z-[3] rounded-full bg-void/75 px-2.5 py-0.5 text-xs text-magenta backdrop-blur">0{i + 1}</span>
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">
         <h3 className="font-display text-2xl font-semibold leading-tight">{s.title}</h3>

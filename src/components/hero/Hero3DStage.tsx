@@ -138,15 +138,15 @@ export function Hero3DStage() {
           </span>
         </div>
 
-        <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
+        <div className="flex w-full flex-nowrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
           {stageMode === "cinema" && (
             <button
               type="button"
               onClick={() => (cleared ? showCopy(true) : clearNow())}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-void/70 px-3 py-1.5 font-label text-[0.54rem] uppercase tracking-[0.16em] text-chrome/90 backdrop-blur-md transition hover:border-electric"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line/80 bg-void/70 px-2.5 py-1.5 font-label text-[0.5rem] uppercase tracking-[0.14em] text-chrome/90 backdrop-blur-md transition hover:border-electric sm:px-3 sm:text-[0.54rem] sm:tracking-[0.16em]"
               aria-pressed={cleared}
             >
-              {cleared ? <><Eye className="size-3.5 text-electric" /> Show Copy</> : <><EyeOff className="size-3.5 text-ash" /> Cinema Focus</>}
+              {cleared ? <><Eye className="size-3 text-electric" /> Show Copy</> : <><EyeOff className="size-3 text-ash" /> Cinema Focus</>}
             </button>
           )}
           {active && stageMode === "cinema" && (
@@ -156,20 +156,20 @@ export function Hero3DStage() {
               {active.poly_count ? ` · ${active.poly_count}` : ""}
             </span>
           )}
-          <div className="inline-flex items-center rounded-full border border-line bg-void/75 p-1 backdrop-blur-md" role="group" aria-label="Hero stage mode">
+          <div className="inline-flex shrink-0 items-center rounded-full border border-line bg-void/75 p-0.5 backdrop-blur-md sm:p-1" role="group" aria-label="Hero stage mode">
             <button
               type="button"
               onClick={() => setStageMode("cinema")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-label text-[0.54rem] uppercase tracking-[0.15em] transition sm:px-3 ${stageMode === "cinema" ? "bg-chrome text-void font-semibold" : "text-ash hover:text-chrome"}`}
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-label text-[0.5rem] uppercase tracking-[0.12em] transition sm:px-3 sm:text-[0.54rem] ${stageMode === "cinema" ? "bg-chrome text-void font-semibold" : "text-ash hover:text-chrome"}`}
             >
-              <Film className="size-3.5" /> Reel
+              <Film className="size-3" /> Reel
             </button>
             <button
               type="button"
               onClick={() => setStageMode("viewport")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-label text-[0.54rem] uppercase tracking-[0.15em] transition sm:px-3 ${stageMode === "viewport" ? "bg-electric text-white font-semibold" : "text-ash hover:text-chrome"}`}
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-label text-[0.5rem] uppercase tracking-[0.12em] transition sm:px-3 sm:text-[0.54rem] ${stageMode === "viewport" ? "bg-electric text-white font-semibold" : "text-ash hover:text-chrome"}`}
             >
-              <Box className="size-3.5" /> 3D Lab
+              <Box className="size-3" /> 3D Lab
             </button>
           </div>
         </div>
