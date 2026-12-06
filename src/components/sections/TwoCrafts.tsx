@@ -1,20 +1,28 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { useSiteData } from "@/data/DataProvider";
 import { gsap, useGSAP } from "@/motion/gsap";
 import { reducedMotion } from "@/motion/useReducedMotion";
 import { SectionMedia } from "@/components/media/SectionMedia";
 import { useXWipeNavigate } from "@/components/site/XWipe";
-import { useMediaQuery } from "@/hooks/useInView";
+import { useInView, useMediaQuery } from "@/hooks/useInView";
+import { useCinemaReveal } from "@/motion/useCinemaReveal";
 import { SectionHeader } from "./SectionHeader";
 
-/** Split screen: 3D Modeling & Products vs 3D Environments & CGI. Hover widens a side to 70%; click X-wipes to /work/:discipline. */
+/** Split screen: 3D Modeling & Products vs 3D Environments & CGI with Cinema Reveal so both background 3D loops shine clearly. */
 export function TwoCrafts() {
   const { copy } = useSiteData().settings;
   const root = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<"modeling" | "rendering" | null>(null);
   const go = useXWipeNavigate();
   const stacked = useMediaQuery("(max-width: 767px), (hover: none)");
+  const visible = useInView(root, "0px");
+
+  const { cleared, showCopy, clearNow } = useCinemaReveal(root, {
+    active: visible,
+    delayMs: 3200,
+    resetKey: hover ?? "idle",
+  });
 
   useGSAP(() => {
     if (stacked) { gsap.set("[data-side]", { clipPath: "none" }); return; }
@@ -33,13 +41,15 @@ export function TwoCrafts() {
         onPointerEnter={() => setHover(key)} onFocus={() => setHover(key)}
         className={`group block outline-none ${stacked ? "relative h-[62svh] overflow-hidden" : "absolute inset-0"}`}
         style={stacked ? undefined : { clipPath: mod ? "polygon(0 0, 56% 0, 44% 100%, 0 100%)" : "polygon(56% 0, 100% 0, 100% 100%, 44% 100%)" }}>
-        <SectionMedia sectionKey={mod ? "crafts-ai" : "crafts-editing"} align="center" className="!z-0" />
-        <div className={`absolute inset-0 ${mod ? "bg-[radial-gradient(60%_60%_at_25%_50%,rgba(47,107,255,.28),transparent_70%)]" : "bg-[radial-gradient(60%_60%_at_75%_50%,rgba(200,75,255,.26),transparent_70%)]"}`} />
+        <SectionMedia sectionKey={mod ? "crafts-ai" : "crafts-editing"} align="center" clear={cleared} className="!z-0" />
+        <div data-cinema-scrim className={`absolute inset-0 ${mod ? "bg-[radial-gradient(60%_60%_at_25%_50%,rgba(47,107,255,.28),transparent_70%)]" : "bg-[radial-gradient(60%_60%_at_75%_50%,rgba(200,75,255,.26),transparent_70%)]"}`} />
         <div className={`absolute bottom-[12%] flex max-w-sm flex-col gap-4 ${mod || stacked ? "left-[var(--gutter)]" : "right-[var(--gutter)] items-end text-right"}`}>
-          <span className={`eyebrow !text-[0.7rem] ${mod ? "!text-electric" : "!text-magenta"}`}>{mod ? "01 · Model & Products" : "02 · Render & ArchViz"}</span>
-          <h3 className="font-display text-[clamp(2.4rem,5.4vw,5rem)] font-semibold leading-[0.9]">{mod ? "3D Modeling" : "CGI & ArchViz"}</h3>
-          <p data-words className="text-chrome/80">{mod ? copy.crafts.ai : copy.crafts.editing}</p>
-          <span className={`inline-flex items-center gap-2 font-label text-[0.65rem] tracking-[0.25em] ${mod ? "text-electric" : "text-magenta"}`}>
+          <span data-cinema-item className={`eyebrow !text-[0.7rem] ${mod ? "!text-electric" : "!text-magenta"}`}>{mod ? "01 · Model & Products" : "02 · Render & ArchViz"}</span>
+          <h3 data-cinema-headline style={{ clipPath: "inset(0 0 0% 0)" }} className="font-display text-[clamp(2.4rem,5.4vw,5rem)] font-semibold leading-[0.9] will-change-transform">
+            {mod ? "3D Modeling" : "CGI & ArchViz"}
+          </h3>
+          <p data-cinema-item data-words className="text-chrome/80">{mod ? copy.crafts.ai : copy.crafts.editing}</p>
+          <span data-cinema-item className={`inline-flex items-center gap-2 font-label text-[0.65rem] tracking-[0.25em] ${mod ? "text-electric" : "text-magenta"}`}>
             EXPLORE WORK <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
           </span>
         </div>
@@ -54,6 +64,34 @@ export function TwoCrafts() {
         {side("modeling")}
         {side("rendering")}
         {!stacked && <div data-divider aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 rotate-[6.8deg] scale-y-125 bg-gradient-to-b from-electric via-violet to-magenta shadow-[0_0_20px_#7C3AED]" />}
+
+        {/* Top-right Cinema Focus toggle */}
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); if (cleared) showCopy(true); else clearNow(); }}
+          className="absolute right-4 top-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-void/70 px-3 py-1.5 font-label text-[0.54rem] uppercase tracking-[0.18em] text-chrome/90 backdrop-blur-md transition hover:border-electric"
+        >
+          {cleared ? <><Eye className="size-3.5 text-electric" /> Show Labels</> : <><EyeOff className="size-3.5 text-ash" /> Clear View</>}
+        </button>
+
+        {/* Minimal docked craft pill when labels clear */}
+        <div
+          data-cinema-dock
+          style={{ opacity: 0, visibility: "hidden", transform: "translateY(14px)" }}
+          className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-line/80 bg-void/75 px-4 py-2 text-xs backdrop-blur-xl shadow-2xl"
+        >
+          <button type="button" onClick={() => go("/work/modeling")} className="font-label text-[0.56rem] uppercase tracking-[0.18em] text-electric hover:text-chrome">
+            3D Modeling →
+          </button>
+          <span className="h-3.5 w-px bg-line" aria-hidden />
+          <button type="button" onClick={() => go("/work/rendering")} className="font-label text-[0.56rem] uppercase tracking-[0.18em] text-magenta hover:text-chrome">
+            CGI &amp; ArchViz →
+          </button>
+          <span className="h-3.5 w-px bg-line" aria-hidden />
+          <button type="button" onClick={() => showCopy(false)} className="font-label text-[0.54rem] uppercase tracking-[0.16em] text-ash hover:text-chrome">
+            Show Text
+          </button>
+        </div>
       </div>
     </section>
   );

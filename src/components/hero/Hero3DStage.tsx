@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Box, Film, Play, RotateCw, Sparkles } from "lucide-react";
+import { Box, Eye, EyeOff, Film, Play, RotateCw, Sparkles } from "lucide-react";
 import { useSiteData } from "@/data/DataProvider";
 import { featuredOf, siteProjects } from "@/data/placeholders";
 import { mediaUrl } from "@/lib/media";
@@ -10,6 +10,8 @@ import { RollText } from "@/components/kinetic/RollText";
 import { NavMark } from "@/components/brand/NavMark";
 import { TextCylinder } from "@/components/kinetic/TextCylinder";
 import { useWebGL } from "@/three/webgl";
+import { useInView } from "@/hooks/useInView";
+import { useCinemaReveal } from "@/motion/useCinemaReveal";
 import type { LightingPreset, ViewportMode } from "@/three/ModelStage3D";
 
 const ModelStage3D = lazy(() => import("@/three/ModelStage3D").then((m) => ({ default: m.ModelStage3D })));
@@ -27,10 +29,10 @@ const TICKER_WORDS = [
 
 /**
  * Dynamic Cinema + Interactive 3D Hero Stage:
- * - Default mode ("Cinema Reel"): plays Daniel's real 3D commercials full-bleed with instant scene switching,
- *   live 3D spec telemetry, and one-click fullscreen player with sound.
- * - "3D Viewport" mode: switches seamlessly into a live Three.js / React Three Fiber studio stage with
- *   drag-to-orbit 360° controls and Final PBR / Clay / Wireframe topology inspection.
+ * - Default mode ("Cinema Reel"): opens with editorial typography over Daniel's real 3D commercials,
+ *   then choreographs a smooth optical blur-shear + shutter-wipe text retreat and lifts the dark scrim
+ *   so the 3D render plays completely unobstructed. Hovering/clicking restores the copy anytime.
+ * - "3D Lab" mode: switches seamlessly into a live Three.js studio stage with 360° orbit + PBR/Clay/Wireframe toggles.
  */
 export function Hero3DStage() {
   const { settings, projects } = useSiteData();
@@ -43,6 +45,8 @@ export function Hero3DStage() {
     return (feat.length ? feat : all).slice(0, 6);
   }, [projects]);
 
+  const rootRef = useRef<HTMLElement>(null);
+  const inView = useInView(rootRef, "0px");
   const [idx, setIdx] = useState(0);
   const [stageMode, setStageMode] = useState<"cinema" | "viewport">("cinema");
   const [vpMode, setVpMode] = useState<ViewportMode>("pbr");
@@ -57,7 +61,12 @@ export function Hero3DStage() {
     return mediaUrl(match);
   }, [active, reel]);
 
-  // Auto-play active cinema video when switching scenes
+  const { cleared, showCopy, clearNow, copyHoverProps } = useCinemaReveal(rootRef, {
+    active: stageMode === "cinema" && inView,
+    delayMs: 3600,
+    resetKey: `${stageMode}-${idx}`,
+  });
+
   useEffect(() => {
     const v = vidRef.current;
     if (!v || stageMode !== "cinema") return;
@@ -68,7 +77,7 @@ export function Hero3DStage() {
   const lighting = (active?.lighting_preset as LightingPreset | undefined) ?? "studio";
 
   return (
-    <section id="top" className="section relative flex min-h-svh flex-col justify-between overflow-hidden pb-14 pt-[calc(var(--nav-h)+1.5rem)]">
+    <section ref={rootRef} id="top" className="section relative flex min-h-svh flex-col justify-between overflow-hidden pb-14 pt-[calc(var(--nav-h)+1.5rem)]">
       {/* FULL-BLEED BACKGROUND STAGE */}
       <div className="absolute inset-0 -z-10 bg-void">
         {stageMode === "cinema" ? (
@@ -90,9 +99,12 @@ export function Hero3DStage() {
                 className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
               />
             )}
-            {/* Readability gradients: left dark for copy, right open for the 3D render */}
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(7,6,13,0.92)_0%,rgba(7,6,13,0.62)_38%,rgba(7,6,13,0.16)_72%,rgba(7,6,13,0.45)_100%)] max-md:bg-[linear-gradient(0deg,rgba(7,6,13,0.96)_0%,rgba(7,6,13,0.58)_48%,rgba(7,6,13,0.28)_100%)]" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-void via-void/70 to-transparent" />
+            {/* Studio dimmer scrim — lifts cleanly via GSAP when text gives way */}
+            <div
+              data-cinema-scrim
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(7,6,13,0.92)_0%,rgba(7,6,13,0.62)_38%,rgba(7,6,13,0.16)_72%,rgba(7,6,13,0.45)_100%)] max-md:bg-[linear-gradient(0deg,rgba(7,6,13,0.96)_0%,rgba(7,6,13,0.58)_48%,rgba(7,6,13,0.28)_100%)]"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-void via-void/50 to-transparent" />
           </>
         ) : (
           <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_65%_45%,rgba(47,107,255,0.18),transparent_70%),radial-gradient(50%_50%_at_35%_65%,rgba(200,75,255,0.14),transparent_70%),#07060D]">
@@ -119,7 +131,7 @@ export function Hero3DStage() {
 
       {/* TOP TELEMETRY + STAGE MODE BAR */}
       <div className="content relative z-20 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-void/65 px-3.5 py-1.5 backdrop-blur-md">
+        <div data-cinema-item className="inline-flex items-center gap-2.5 rounded-full border border-line bg-void/65 px-3.5 py-1.5 backdrop-blur-md">
           <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
           <span className="font-label text-[0.58rem] uppercase tracking-[0.22em] text-chrome/90">
             Now booking · 3D Modeling &amp; CGI
@@ -127,8 +139,18 @@ export function Hero3DStage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {stageMode === "cinema" && (
+            <button
+              type="button"
+              onClick={() => (cleared ? showCopy(true) : clearNow())}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-void/70 px-3 py-1.5 font-label text-[0.55rem] uppercase tracking-[0.18em] text-chrome/90 backdrop-blur-md transition hover:border-electric"
+              aria-pressed={cleared}
+            >
+              {cleared ? <><Eye className="size-3.5 text-electric" /> Show Copy</> : <><EyeOff className="size-3.5 text-ash" /> Cinema Focus</>}
+            </button>
+          )}
           {active && stageMode === "cinema" && (
-            <span className="hidden rounded-full border border-line/80 bg-void/65 px-3 py-1.5 font-mono text-[11px] text-ash backdrop-blur-md lg:inline-flex items-center gap-2">
+            <span data-cinema-item className="hidden rounded-full border border-line/80 bg-void/65 px-3 py-1.5 font-mono text-[11px] text-ash backdrop-blur-md lg:inline-flex items-center gap-2">
               <Sparkles className="size-3 text-electric" />
               {active.render_engine ?? "Blender Cycles"}
               {active.poly_count ? ` · ${active.poly_count}` : ""}
@@ -155,18 +177,27 @@ export function Hero3DStage() {
 
       {/* MAIN HERO COPY + RIGHT INTERACTIVE DECK */}
       <div className="content relative z-20 my-auto grid items-end gap-10 py-10 lg:grid-cols-[1.15fr_0.85fr]">
-        {/* Left editorial copy */}
-        <div className="pointer-events-auto max-w-2xl space-y-6">
-          <h1 className="text-balance font-display text-[clamp(2.8rem,7.2vw,6.8rem)] font-semibold leading-[0.9] tracking-tight">
+        {/* Left editorial copy — parts smoothly via GSAP optical shear + shutter wipe */}
+        <div
+          {...copyHoverProps}
+          className={`max-w-2xl space-y-6 ${cleared && stageMode === "cinema" ? "pointer-events-none" : "pointer-events-auto"}`}
+        >
+          <h1
+            data-cinema-headline
+            className="text-balance font-display text-[clamp(2.8rem,7.2vw,6.8rem)] font-semibold leading-[0.9] tracking-tight will-change-transform"
+            style={{ clipPath: "inset(0 0 0% 0)" }}
+          >
             {(settings.hero_headline ?? "Form, lit and rendered to sell.").split(" ").map((w, i, arr) => (
               <span key={i} className={i === 1 && arr.length > 2 ? "text-gradient" : undefined}>
                 {w}{i < arr.length - 1 ? " " : ""}
               </span>
             ))}
           </h1>
-          <p className="max-w-lg text-base text-chrome/80 md:text-lg">{settings.hero_sub}</p>
+          <p data-cinema-item className="max-w-lg text-base text-chrome/80 md:text-lg will-change-transform">
+            {settings.hero_sub}
+          </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div data-cinema-item className="flex flex-wrap items-center gap-3 pt-1 will-change-transform">
             {active && (
               <Magnetic>
                 <button
@@ -193,15 +224,18 @@ export function Hero3DStage() {
             </Magnetic>
           </div>
 
-          <p className="flex items-center gap-2.5 text-sm text-ash">
+          <p data-cinema-item className="flex items-center gap-2.5 text-sm text-ash will-change-transform">
             <NavMark className="h-6 w-6" /> {settings.credit_line}
           </p>
         </div>
 
-        {/* Right: Scene Deck (Cinema mode) OR Viewport Inspector Controls (3D Lab mode) */}
+        {/* Right: Scene Deck (softens while video plays cleanly, pops back to 100% on hover) */}
         <div className="pointer-events-auto flex flex-col items-start gap-3 lg:items-end">
           {stageMode === "cinema" ? (
-            <div className="w-full max-w-md rounded-2xl border border-line/80 bg-void/70 p-4 backdrop-blur-xl">
+            <div
+              data-cinema-deck
+              className="w-full max-w-md rounded-2xl border border-line/80 bg-void/70 p-4 backdrop-blur-xl transition-opacity duration-500 hover:!opacity-100"
+            >
               <div className="mb-3 flex items-center justify-between gap-2 text-xs">
                 <span className="font-label text-[0.55rem] uppercase tracking-[0.24em] text-magenta">
                   Featured 3D Reel · {String(idx + 1).padStart(2, "0")} / {String(reel.length).padStart(2, "0")}
@@ -282,6 +316,34 @@ export function Hero3DStage() {
           )}
         </div>
       </div>
+
+      {/* DOCKED MINIMAL CINEMA BAR (glides in smoothly when Hero text parts for the video) */}
+      {stageMode === "cinema" && active && (
+        <div
+          data-cinema-dock
+          style={{ opacity: 0, visibility: "hidden", transform: "translateY(14px)" }}
+          className="pointer-events-auto absolute bottom-16 left-[var(--gutter)] z-30 flex flex-wrap items-center gap-2 rounded-full border border-line/80 bg-void/75 px-3.5 py-2 backdrop-blur-xl shadow-2xl"
+        >
+          <span className="size-2 rounded-full bg-electric shadow-[0_0_10px_#2f6bff] animate-pulse" />
+          <span className="font-mono text-xs text-chrome">{active.title.split("—")[0].trim()}</span>
+          <span className="h-3.5 w-px bg-line" aria-hidden />
+          <button
+            type="button"
+            onClick={(e) => openPlayer(active, e.currentTarget)}
+            className="inline-flex items-center gap-1 font-label text-[0.56rem] uppercase tracking-[0.16em] text-electric hover:text-chrome"
+          >
+            <Play className="size-3 fill-current" /> Watch w/ Sound
+          </button>
+          <span className="h-3.5 w-px bg-line" aria-hidden />
+          <button
+            type="button"
+            onClick={() => showCopy(false)}
+            className="font-label text-[0.56rem] uppercase tracking-[0.16em] text-ash hover:text-chrome"
+          >
+            Show Info
+          </button>
+        </div>
+      )}
 
       {/* BOTTOM 3D DISCIPLINE TICKER */}
       <div aria-hidden className="safe-bottom pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t border-line/60 bg-void/50 pt-2 backdrop-blur-sm [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
