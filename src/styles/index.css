@@ -62,7 +62,7 @@
   .btn-ghost { border: 1px solid var(--color-line); color: var(--color-chrome); background: rgba(16,14,26,0.6); backdrop-filter: blur(8px); }
   .btn-ghost:hover { border-color: var(--color-violet); }
   .tag-original { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.6rem; border-radius: 999px; font-family: var(--font-label); font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: #fff; background: var(--brand-gradient); }
-  .chip { display: inline-flex; align-items: center; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--color-line); font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-ash); transition: color .3s, border-color .3s, background-color .3s; }
+  .chip { display: inline-flex; flex-shrink: 0; white-space: nowrap; align-items: center; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--color-line); font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-ash); transition: color .3s, border-color .3s, background-color .3s; }
   .chip[aria-pressed="true"], .chip:hover { color: var(--color-chrome); border-color: var(--color-violet); background: rgba(124,58,237,0.12); }
   .light-line { height: 1px; background: linear-gradient(90deg, transparent, #c84bff 20%, #7c3aed 50%, #2f6bff 80%, transparent); box-shadow: 0 0 12px rgba(124,58,237,0.8), 0 0 30px rgba(47,107,255,0.4); transform-origin: left center; }
   .sr-only-focusable:not(:focus) { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

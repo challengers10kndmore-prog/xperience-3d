@@ -47,7 +47,7 @@ export function WorkCarousel({ heading = true }: { heading?: boolean }) {
   const inView = useInView(stage, "0px");
   const open = usePlayer();
 
-  const cardW = mobile ? 0.74 : 0.34; // fraction of viewport width
+  const cardW = mobile ? 0.66 : 0.34; // fraction of viewport width
   const [vw, setVw] = useState(() => (typeof window !== "undefined" ? window.innerWidth : 1440));
   useEffect(() => { const r = () => setVw(window.innerWidth); window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
   const W = Math.min(vw * cardW, 560);
@@ -111,7 +111,7 @@ export function WorkCarousel({ heading = true }: { heading?: boolean }) {
             <p className="eyebrow mb-3 flex items-center gap-3"><MarkEmblem className="h-5 w-5" /><span className="timecode text-magenta">WORK</span>{copy.sub}</p>
             <KineticHeading className="section-title !text-[clamp(2.1rem,1rem+4vw,4.6rem)]">{copy.headline}</KineticHeading>
           </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter work">
+          <div className="flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible" role="group" aria-label="Filter work">
             {(["all", "modeling", "rendering"] as const).map((d) => (
               <button key={d} type="button" className="chip" aria-pressed={f.discipline === d} onClick={() => setF((x) => ({ ...x, discipline: d }))}>{d === "all" ? "All" : d === "modeling" ? "3D Modeling" : "CGI & ArchViz"}</button>
             ))}
@@ -121,7 +121,7 @@ export function WorkCarousel({ heading = true }: { heading?: boolean }) {
       )}
 
       {/* the 3D stage: ~68% of the screen */}
-      <div data-offscreen-ok className="relative mx-auto mt-2 h-[clamp(380px,62svh,760px)] select-none [perspective:1600px] [perspective-origin:50%_50%]"
+      <div data-offscreen-ok className="relative mx-auto mt-2 h-[clamp(290px,46svh,620px)] overflow-x-clip select-none [perspective:1600px] [perspective-origin:50%_50%]"
         onPointerDown={(e) => { drag.current = { x: e.clientX, a: angle.current, moved: false }; target.current = null; vel.current = 0; (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); }}
         onPointerMove={(e) => {
           const d = drag.current; if (!d) return;
