@@ -18,7 +18,7 @@ export function Proof() {
   const data = useSiteData();
   const [brand, setBrand] = useState<Brand | null>(null);
   return (
-    <section id="proof" aria-labelledby="proof-title" className="section relative py-32 md:py-40">
+    <section id="proof" aria-labelledby="proof-title" className="section relative py-20 md:py-32">
       <SectionMedia sectionKey="proof" />
       <SectionHeader index="09" eyebrow="Proof" title={data.settings.copy.proof.headline} />
       <Stats stats={data.settings.stats} />
@@ -33,9 +33,9 @@ function Stats({ stats }: { stats: Stat[] }) {
   return (
     <dl className="content mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
       {stats.map((s) => (
-        <div key={s.key} className="bg-carbon/90 p-5 backdrop-blur sm:p-6 md:p-8">
-          <dt className="eyebrow mb-4 flex flex-wrap items-center gap-2">{s.label}{s.todo && <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[0.5rem] text-amber-200">TODO</span>}</dt>
-          <dd className="timecode text-[clamp(1.9rem,1rem+3vw,3.6rem)] leading-none text-chrome">
+        <div key={s.key} className="bg-carbon/90 p-4 backdrop-blur sm:p-6 md:p-8">
+          <dt className="eyebrow mb-3 flex flex-wrap items-center gap-1.5 !text-[0.55rem] sm:!text-[0.65rem]">{s.label}{s.todo && <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[0.5rem] text-amber-200">TODO</span>}</dt>
+          <dd className="timecode overflow-hidden text-[clamp(1.6rem,1rem+2.8vw,3.4rem)] leading-tight text-chrome">
             <Odometer value={s.todo ? "TBC" : `${s.prefix ?? ""}${s.value.toLocaleString()}${s.suffix ?? ""}`} />
           </dd>
         </div>
@@ -47,7 +47,8 @@ function Stats({ stats }: { stats: Stat[] }) {
 function TrustedBy({ brands, onOpen }: { brands: Brand[]; onOpen: (b: Brand) => void }) {
   const ref = useRef<HTMLUListElement>(null);
   useGSAP(() => {
-    gsap.from("[data-brand]", { opacity: 0, filter: "blur(14px)", y: 30, duration: 1.2, stagger: 0.12, ease: "expo", scrollTrigger: { trigger: ref.current, start: "top 85%" } });
+    if (reducedMotion()) return;
+    gsap.from("[data-brand]", { opacity: 0, y: 20, duration: 0.8, stagger: 0.08, ease: "expo", scrollTrigger: { trigger: ref.current, start: "top 95%", once: true } });
   }, { scope: ref });
   const tilt = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (!hasFinePointer() || reducedMotion()) return;
@@ -57,7 +58,7 @@ function TrustedBy({ brands, onOpen }: { brands: Brand[]; onOpen: (b: Brand) => 
     gsap.to(el, { rotateY: (x - 0.5) * 14, rotateX: -(y - 0.5) * 14, transformPerspective: 800, duration: 0.5, ease: "power3" });
   };
   return (
-    <div className="content mt-24">
+    <div className="content mt-16 md:mt-24">
       <p className="eyebrow mb-8">Trusted by</p>
       <ul ref={ref} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {brands.map((b) => (
@@ -113,25 +114,20 @@ function BrandDrawer({ brand, onClose }: { brand: Brand; onClose: () => void }) 
 
 function Testimonials({ items }: { items: Testimonial[] }) {
   const ref = useRef<HTMLOListElement>(null);
-  useGSAP(() => {
-    if (reducedMotion()) return;
-    const cards = gsap.utils.toArray<HTMLElement>("[data-tcard]", ref.current!);
-    cards.forEach((c, i) => {
-      if (i === cards.length - 1) return;
-      gsap.to(c, { scale: 0.92, opacity: 0.5, filter: "blur(2px)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top 85%", end: "top 25%", scrub: true } });
-    });
-  }, { scope: ref, dependencies: [items.length] });
   if (!items.length) return null;
   return (
-    <div className="content mt-24">
+    <div className="content mt-16 md:mt-24">
       <p className="eyebrow mb-8">What clients say</p>
-      <ol ref={ref} className="space-y-6">
-        {items.map((t, i) => (
-          <li key={t.id} data-tcard className="sticky rounded-3xl border border-line bg-carbon p-8 shadow-[0_-20px_60px_-20px_rgba(0,0,0,.8)] md:p-12" style={{ top: `calc(var(--nav-h) + ${i * 18}px)` }}>
-            <div className={`grid gap-8 ${t.video_url ? "md:grid-cols-[1fr_320px]" : ""}`}>
-              <blockquote>
-                {t.quote && <p className="font-display text-[clamp(1.5rem,3vw,2.6rem)] font-medium leading-tight">“{t.quote}”</p>}
-                <footer className="mt-6 text-sm text-ash"><span className="text-chrome">{t.name}</span>{t.role ? `, ${t.role}` : ""}{t.company ? ` · ${t.company}` : ""}</footer>
+      <ol ref={ref} className="grid gap-5 lg:grid-cols-3">
+        {items.map((t) => (
+          <li key={t.id} data-tcard className="flex flex-col justify-between rounded-2xl border border-line bg-carbon p-6 shadow-xl md:p-8">
+            <div className="flex flex-1 flex-col justify-between gap-6">
+              <blockquote className="flex flex-1 flex-col justify-between">
+                {t.quote && <p className="font-display text-[clamp(1.15rem,1.4vw,1.55rem)] font-medium leading-snug text-chrome">“{t.quote}”</p>}
+                <footer className="mt-6 border-t border-line/60 pt-4 text-sm text-ash">
+                  <span className="font-medium text-chrome">{t.name}</span>
+                  {[t.role, t.company].filter(Boolean).length > 0 && ` — ${[t.role, t.company].filter(Boolean).join(" · ")}`}
+                </footer>
               </blockquote>
               {t.video_url && <div className="aspect-[4/5] overflow-hidden rounded-2xl"><LazyVideo src={t.video_url} poster={t.poster_url} controls muted={false} autoPlayInView={false} className="h-full w-full object-cover" /></div>}
             </div>

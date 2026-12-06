@@ -115,10 +115,11 @@ function ProcessVertical({ steps }: { steps: Step[] }) {
     });
   }, { scope: root });
   return (
-    <div ref={root} className="relative px-[var(--gutter)] pb-[var(--section-y)]">
+    <div ref={root} className="relative px-[var(--gutter)] pb-16 md:pb-[var(--section-y)]">
       <SectionMedia sectionKey="process" className="opacity-50" />
-      <div className="sticky top-[calc(var(--nav-h)+0.5rem)] z-20 mb-6 flex justify-end">
-        <span className="timecode rounded-md border border-line bg-carbon/90 px-3 py-1.5 text-sm text-chrome" aria-hidden><span ref={tc}>00:00:00:00</span></span>
+      <div className="mb-5 flex items-center justify-between">
+        <span className="eyebrow">3D Pipeline Timeline</span>
+        <span className="timecode rounded-md border border-line bg-carbon/90 px-3 py-1 text-xs text-chrome" aria-hidden><span ref={tc}>00:00:00:00</span></span>
       </div>
       <div className="content relative pl-8">
         <div aria-hidden className="absolute bottom-0 left-2 top-0 w-px bg-line" />

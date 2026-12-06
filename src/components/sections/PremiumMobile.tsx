@@ -35,19 +35,19 @@ export function PremiumMobile({ films }: { films: SiteProject[] }) {
   }, [active]);
   return (
     <div className="relative">
-      <div ref={box} data-lenis-prevent className="h-svh snap-y snap-mandatory overflow-y-auto overscroll-y-auto [scrollbar-width:none]" aria-label="Selected films, swipe up for the next">
+      <div ref={box} data-lenis-prevent className="h-[88svh] snap-y snap-mandatory overflow-y-auto overscroll-y-auto [scrollbar-width:none]" aria-label="Selected 3D work, swipe up for the next">
         {films.map((p, i) => (
-          <article key={p.id} data-i={i} className="relative h-svh snap-start overflow-hidden">
+          <article key={p.id} data-i={i} className="relative h-[88svh] snap-start overflow-hidden">
             <div data-media className="absolute inset-0"><ProjectMedia p={p} play={i === active} /></div>
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,6,13,.7)_0%,rgba(7,6,13,0)_28%,rgba(7,6,13,.2)_50%,rgba(7,6,13,.95)_100%)]" />
-            <div data-info className="safe-bottom absolute inset-x-0 bottom-0 space-y-3 px-[var(--gutter)] pb-8">
-              <p className="timecode text-sm text-magenta">CH {String(i + 1).padStart(2, "0")} / {String(films.length).padStart(2, "0")}</p>
-              <h3 className="font-display text-[clamp(2.1rem,9vw,3.2rem)] font-semibold leading-[0.95]">{displayTitle(p.title)}</h3>
-              {(p.brief || p.caption) && <p className="text-chrome/80">{p.brief || p.caption}</p>}
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,6,13,.65)_0%,rgba(7,6,13,0)_28%,rgba(7,6,13,.22)_50%,rgba(7,6,13,.95)_100%)]" />
+            <div data-info className="safe-bottom absolute inset-x-0 bottom-0 space-y-2.5 px-[var(--gutter)] pb-10 pr-10">
+              <p className="timecode text-xs text-magenta sm:text-sm">CH {String(i + 1).padStart(2, "0")} / {String(films.length).padStart(2, "0")}</p>
+              <h3 className="font-display text-[clamp(1.75rem,7.2vw,3rem)] font-semibold leading-[0.95]">{displayTitle(p.title)}</h3>
+              {(p.brief || p.caption) && <p className="line-clamp-3 max-w-xl text-sm text-chrome/85 sm:text-base">{p.brief || p.caption}</p>}
               <Tags p={p} />
               <div className="flex items-center gap-4 pt-1">
-                <button type="button" className="btn btn-primary" onClick={(e) => open(p, e.currentTarget)} aria-label={`Play ${p.title}`}><RollText>Watch</RollText></button>
-                <span className="timecode text-sm text-ash">{formatDuration(p.duration_s)}</span>
+                <button type="button" className="btn btn-primary !px-5 !py-3 !text-[0.65rem]" onClick={(e) => open(p, e.currentTarget)} aria-label={`Play ${p.title}`}><RollText>Watch</RollText></button>
+                <span className="timecode text-xs text-ash sm:text-sm">{formatDuration(p.duration_s)}</span>
               </div>
             </div>
             {i === 0 && films.length > 1 && <ChevronDown aria-hidden className="absolute bottom-[calc(env(safe-area-inset-bottom,0px)+0.5rem)] left-1/2 size-5 -translate-x-1/2 animate-bounce text-chrome/70" />}

@@ -30,8 +30,8 @@ export function useMediaQuery(q: string) {
   return m;
 }
 
-/** Phones in either orientation: narrow, or short landscape. Pinned sideways sections use their phone layout here. */
-export const COMPACT_QUERY = "(max-width: 767px), (max-height: 520px)";
+/** Phones and portrait tablets: narrow, or short landscape. Pinned sideways sections use their clean vertical layout here. */
+export const COMPACT_QUERY = "(max-width: 1023px), (max-height: 520px)";
 export const useCompact = () => useMediaQuery(COMPACT_QUERY);
 
 /** Touch stand-in for hover: true while the element is mostly on screen, on devices without hover. */

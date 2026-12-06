@@ -31,7 +31,7 @@ export function BeforeAfter() {
   const [i, setI] = useState(0);
   const pair = pairs[Math.min(i, pairs.length - 1)];
   return (
-    <section id="before-after" aria-labelledby="ba-title" className="section py-28 md:py-36">
+    <section id="before-after" aria-labelledby="ba-title" className="section py-16 md:py-28">
       <SectionHeader index="05" eyebrow="Wireframe / Render" title={copy.headline} sub={copy.sub} />
       {pairs.length > 1 && (
         <div role="tablist" aria-label="Wireframe and render pairs" className="content mt-10 flex flex-wrap gap-2">
@@ -112,10 +112,10 @@ function Wipe({ pair }: { pair: Pair }) {
         )}
       </div>
 
-      <span className="eyebrow absolute left-4 top-4 rounded-full border border-electric/40 bg-void/75 px-3 py-1.5 text-blue-200 backdrop-blur">
-        Wireframe / Mesh
+      <span className="eyebrow absolute left-2.5 top-2.5 rounded-full border border-electric/40 bg-void/75 px-2.5 py-1 !text-[0.52rem] text-blue-200 backdrop-blur sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:!text-[0.62rem]">
+        Wireframe
       </span>
-      <span className="eyebrow absolute right-4 top-4 rounded-full border border-magenta/40 bg-void/75 px-3 py-1.5 text-fuchsia-200 backdrop-blur">
+      <span className="eyebrow absolute right-2.5 top-2.5 rounded-full border border-magenta/40 bg-void/75 px-2.5 py-1 !text-[0.52rem] text-fuchsia-200 backdrop-blur sm:right-4 sm:top-4 sm:px-3 sm:py-1.5 sm:!text-[0.62rem]">
         Final Render
       </span>
       {ph && <span className="chip absolute bottom-4 left-4 !border-amber-400/40 !text-amber-200">Placeholder</span>}

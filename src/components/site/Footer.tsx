@@ -30,7 +30,7 @@ export function Footer() {
   const wa = settings.whatsapp?.replace(/\D/g, "");
   return (
     <footer className="relative overflow-hidden border-t border-line" aria-label="Footer">
-      <div ref={stage} className="relative h-[70svh] min-h-[420px] w-full cursor-pointer" data-cursor="play"
+      <div ref={stage} className="relative h-[52svh] min-h-[340px] w-full cursor-pointer overflow-hidden sm:h-[64svh]" data-cursor="play"
         onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); pointer.current = { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: ((e.clientY - r.top) / r.height) * 2 - 1 }; }}
         onPointerLeave={() => { pointer.current = { x: 0, y: 0 }; }}
         onClick={replayIgnition} role="button" tabIndex={0} aria-label="Replay the Xperience intro"
@@ -39,10 +39,10 @@ export function Footer() {
         {gl.enabled ? (
           <Suspense fallback={null}><Footer3D assembly={assembly} pointer={pointer} /></Suspense>
         ) : (
-          <div className="absolute inset-0 grid place-items-center">
-            <div className="relative w-[min(300px,60vw)]">
+          <div className="absolute inset-0 grid place-items-center pb-10">
+            <div className="relative w-[min(220px,52vw)] sm:w-[min(280px,45vw)]">
               <XperienceLogo variant="mark" className="w-full drop-shadow-[0_0_30px_rgba(124,58,237,.6)]" />
-              <XperienceLogo variant="mark" aria-hidden className="absolute left-0 top-full w-full -scale-y-100 opacity-20 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,.8),transparent_60%)]" />
+              <XperienceLogo variant="mark" aria-hidden className="absolute left-0 top-[92%] w-full -scale-y-100 opacity-15 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,.7),transparent_48%)]" />
             </div>
           </div>
         )}
@@ -59,9 +59,9 @@ export function Footer() {
           <Link to="/work/rendering" className="text-ash hover:text-chrome">CGI &amp; ArchViz</Link>
         </nav>
         <div className="space-y-2 text-sm md:text-right">
-          {settings.contact_email && <p><a className="inline-flex min-h-11 items-center hover:text-magenta" href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a></p>}
+          {settings.contact_email && <p><a className="inline-flex min-h-11 items-center break-all hover:text-magenta" href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a></p>}
           {wa && <p><a className="inline-flex min-h-11 items-center hover:text-magenta" href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer">WhatsApp</a></p>}
-          <p className="text-ash">© {new Date().getFullYear()} Xperience 3D. All rights reserved.</p>
+          <p className="text-xs text-ash">© {new Date().getFullYear()} Xperience 3D. All rights reserved.</p>
         </div>
       </div>
     </footer>

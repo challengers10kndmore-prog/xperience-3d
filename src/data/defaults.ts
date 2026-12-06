@@ -34,7 +34,7 @@ export const defaultSettings: SiteSettings = {
     ...["Cycles", "Octane", "After Effects", "DaVinci Resolve", "Unreal Engine"].map((name) => ({ name, group: "rendering" })),
   ],
   copy: {
-    manifesto: { text: "A 3D render is only as strong as its geometry.\nLighting exposes every shortcut.\nMaterials decide whether buyers believe it.\nClean topology underneath. Photoreal cinema on top.\nThis is Xperience 3D." },
+    manifesto: { text: "A 3D render is only as strong as its geometry.\nLighting exposes every shortcut.\nMaterials decide whether buyers believe it.\nThe mesh, the light, the frame that lands.\nModeled in quads. Lit by physics. Rendered to sell.\nThis is Xperience 3D." },
     premium: { headline: "Selected 3D work.", sub: "Flagship commercials, exploded product assemblies and architectural lighting studies with full technical specs." },
     crafts: {
       headline: "Two crafts. One pipeline.",

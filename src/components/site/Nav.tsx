@@ -20,7 +20,7 @@ export function Nav({ markHidden = false }: { markHidden?: boolean }) {
   const [menu, setMenu] = useState(false);
   const [solid, setSolid] = useState(false);
   useGSAP(() => {
-    const hide = gsap.to(ref.current, { yPercent: -110, duration: 0.5, ease: "expo", paused: true });
+    const hide = gsap.to(ref.current, { yPercent: -145, autoAlpha: 0, duration: 0.45, ease: "expo", paused: true });
     const st = ScrollTrigger.create({ start: 200, end: "max", onUpdate: (s) => { if (menu) return; if (s.direction === 1) hide.play(); else hide.reverse(); } });
     const st2 = ScrollTrigger.create({ start: 40, end: "max", onToggle: (s) => setSolid(s.isActive) });
     return () => { st.kill(); st2.kill(); };
@@ -82,7 +82,7 @@ function Menu({ onClose, go }: { onClose: () => void; go: (to: string) => void }
   }, [onClose]);
   const wa = settings.whatsapp?.replace(/\D/g, "");
   return (
-    <div ref={root} id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[300] overflow-y-auto bg-void">
+    <div ref={root} id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[300] overflow-x-hidden overflow-y-auto bg-void">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_80%_20%,rgba(124,58,237,.25),transparent_70%),radial-gradient(50%_50%_at_10%_90%,rgba(47,107,255,.15),transparent_70%)]" />
       <div className="relative flex h-[var(--nav-h)] items-center justify-end px-[var(--gutter)]">
         <button type="button" onClick={onClose} className="flex h-10 items-center gap-2 rounded-full border border-line px-4 font-label text-[0.58rem] tracking-[0.22em] hover:border-violet"><X className="size-4" /> CLOSE</button>

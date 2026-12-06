@@ -15,7 +15,7 @@ export function TwoCrafts() {
   const root = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<"modeling" | "rendering" | null>(null);
   const go = useXWipeNavigate();
-  const stacked = useMediaQuery("(max-width: 767px), (hover: none)");
+  const stacked = useMediaQuery("(max-width: 1023px), (hover: none)");
   const visible = useInView(root, "0px");
 
   const { cleared, showCopy, clearNow } = useCinemaReveal(root, {
@@ -43,13 +43,13 @@ export function TwoCrafts() {
         style={stacked ? undefined : { clipPath: mod ? "polygon(0 0, 56% 0, 44% 100%, 0 100%)" : "polygon(56% 0, 100% 0, 100% 100%, 44% 100%)" }}>
         <SectionMedia sectionKey={mod ? "crafts-ai" : "crafts-editing"} align="center" clear={cleared} className="!z-0" />
         <div data-cinema-scrim className={`absolute inset-0 ${mod ? "bg-[radial-gradient(60%_60%_at_25%_50%,rgba(47,107,255,.28),transparent_70%)]" : "bg-[radial-gradient(60%_60%_at_75%_50%,rgba(200,75,255,.26),transparent_70%)]"}`} />
-        <div className={`absolute bottom-[12%] flex max-w-sm flex-col gap-4 ${mod || stacked ? "left-[var(--gutter)]" : "right-[var(--gutter)] items-end text-right"}`}>
-          <span data-cinema-item className={`eyebrow !text-[0.7rem] ${mod ? "!text-electric" : "!text-magenta"}`}>{mod ? "01 · Model & Products" : "02 · Render & ArchViz"}</span>
-          <h3 data-cinema-headline style={{ clipPath: "inset(0 0 0% 0)" }} className="font-display text-[clamp(2.4rem,5.4vw,5rem)] font-semibold leading-[0.9] will-change-transform">
+        <div className={`absolute bottom-[10%] flex flex-col gap-3 sm:gap-4 ${stacked ? "inset-x-0 px-[var(--gutter)] max-w-xl" : mod ? "left-[var(--gutter)] max-w-[34vw]" : "right-[var(--gutter)] max-w-[34vw] items-end text-right"}`}>
+          <span data-cinema-item className={`eyebrow !text-[0.65rem] ${mod ? "!text-electric" : "!text-magenta"}`}>{mod ? "01 · Model & Products" : "02 · Render & ArchViz"}</span>
+          <h3 data-cinema-headline style={{ clipPath: "inset(0 0 0% 0)" }} className="font-display text-[clamp(2rem,4.6vw,4.6rem)] font-semibold leading-[0.92] will-change-transform">
             {mod ? "3D Modeling" : "CGI & ArchViz"}
           </h3>
-          <p data-cinema-item data-words className="text-chrome/80">{mod ? copy.crafts.ai : copy.crafts.editing}</p>
-          <span data-cinema-item className={`inline-flex items-center gap-2 font-label text-[0.65rem] tracking-[0.25em] ${mod ? "text-electric" : "text-magenta"}`}>
+          <p data-cinema-item className="text-sm text-chrome/85 sm:text-base">{mod ? copy.crafts.ai : copy.crafts.editing}</p>
+          <span data-cinema-item className={`inline-flex items-center gap-2 font-label text-[0.62rem] tracking-[0.22em] ${mod ? "text-electric" : "text-magenta"}`}>
             EXPLORE WORK <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
           </span>
         </div>
@@ -59,7 +59,7 @@ export function TwoCrafts() {
 
   return (
     <section id="crafts" aria-labelledby="crafts-title" className="relative">
-      <div className="section pb-14 pt-32 md:pt-40"><SectionHeader index="04" eyebrow="Two crafts" title={copy.crafts.headline} /></div>
+      <div className="section pb-10 pt-20 md:pb-14 md:pt-32"><SectionHeader index="04" eyebrow="Two crafts" title={copy.crafts.headline} /></div>
       <div ref={root} className={`content relative overflow-hidden border-y border-line ${stacked ? "" : "h-[82svh] min-h-[560px]"}`} onPointerLeave={() => setHover(null)}>
         {side("modeling")}
         {side("rendering")}

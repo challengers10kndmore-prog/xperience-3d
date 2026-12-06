@@ -77,7 +77,7 @@ export function Hero3DStage() {
   const lighting = (active?.lighting_preset as LightingPreset | undefined) ?? "studio";
 
   return (
-    <section ref={rootRef} id="top" className="section relative flex min-h-svh flex-col justify-between overflow-hidden pb-14 pt-[calc(var(--nav-h)+1.5rem)]">
+    <section ref={rootRef} id="top" className="section relative flex min-h-svh flex-col justify-between overflow-hidden pb-12 pt-[calc(var(--nav-h)+0.75rem)] md:pb-14 md:pt-[calc(var(--nav-h)+1.5rem)]">
       {/* FULL-BLEED BACKGROUND STAGE */}
       <div className="absolute inset-0 -z-10 bg-void">
         {stageMode === "cinema" ? (
@@ -130,20 +130,20 @@ export function Hero3DStage() {
       </div>
 
       {/* TOP TELEMETRY + STAGE MODE BAR */}
-      <div className="content relative z-20 flex flex-wrap items-center justify-between gap-3">
-        <div data-cinema-item className="inline-flex items-center gap-2.5 rounded-full border border-line bg-void/65 px-3.5 py-1.5 backdrop-blur-md">
+      <div className="content relative z-20 flex flex-wrap items-center justify-between gap-2">
+        <div data-cinema-item className="hidden items-center gap-2.5 rounded-full border border-line bg-void/65 px-3.5 py-1.5 backdrop-blur-md sm:inline-flex">
           <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
           <span className="font-label text-[0.58rem] uppercase tracking-[0.22em] text-chrome/90">
             Now booking · 3D Modeling &amp; CGI
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
           {stageMode === "cinema" && (
             <button
               type="button"
               onClick={() => (cleared ? showCopy(true) : clearNow())}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-void/70 px-3 py-1.5 font-label text-[0.55rem] uppercase tracking-[0.18em] text-chrome/90 backdrop-blur-md transition hover:border-electric"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-void/70 px-3 py-1.5 font-label text-[0.54rem] uppercase tracking-[0.16em] text-chrome/90 backdrop-blur-md transition hover:border-electric"
               aria-pressed={cleared}
             >
               {cleared ? <><Eye className="size-3.5 text-electric" /> Show Copy</> : <><EyeOff className="size-3.5 text-ash" /> Cinema Focus</>}
@@ -160,14 +160,14 @@ export function Hero3DStage() {
             <button
               type="button"
               onClick={() => setStageMode("cinema")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-[0.56rem] uppercase tracking-[0.18em] transition ${stageMode === "cinema" ? "bg-chrome text-void font-semibold" : "text-ash hover:text-chrome"}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-label text-[0.54rem] uppercase tracking-[0.15em] transition sm:px-3 ${stageMode === "cinema" ? "bg-chrome text-void font-semibold" : "text-ash hover:text-chrome"}`}
             >
-              <Film className="size-3.5" /> Cinema Reel
+              <Film className="size-3.5" /> Reel
             </button>
             <button
               type="button"
               onClick={() => setStageMode("viewport")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-[0.56rem] uppercase tracking-[0.18em] transition ${stageMode === "viewport" ? "bg-electric text-white font-semibold" : "text-ash hover:text-chrome"}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-label text-[0.54rem] uppercase tracking-[0.15em] transition sm:px-3 ${stageMode === "viewport" ? "bg-electric text-white font-semibold" : "text-ash hover:text-chrome"}`}
             >
               <Box className="size-3.5" /> 3D Lab
             </button>
@@ -176,15 +176,15 @@ export function Hero3DStage() {
       </div>
 
       {/* MAIN HERO COPY + RIGHT INTERACTIVE DECK */}
-      <div className="content relative z-20 my-auto grid items-end gap-10 py-10 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="content relative z-20 my-auto grid items-end gap-5 py-4 md:gap-8 md:py-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:py-10">
         {/* Left editorial copy — parts smoothly via GSAP optical shear + shutter wipe */}
         <div
           {...copyHoverProps}
-          className={`max-w-2xl space-y-6 ${cleared && stageMode === "cinema" ? "pointer-events-none" : "pointer-events-auto"}`}
+          className={`max-w-2xl space-y-4 md:space-y-6 ${cleared && stageMode === "cinema" ? "pointer-events-none" : "pointer-events-auto"}`}
         >
           <h1
             data-cinema-headline
-            className="text-balance font-display text-[clamp(2.8rem,7.2vw,6.8rem)] font-semibold leading-[0.9] tracking-tight will-change-transform"
+            className="text-balance font-display text-[clamp(2.25rem,8.8vw,6.6rem)] font-semibold leading-[0.92] tracking-tight will-change-transform"
             style={{ clipPath: "inset(0 0 0% 0)" }}
           >
             {(settings.hero_headline ?? "Form, lit and rendered to sell.").split(" ").map((w, i, arr) => (
@@ -193,48 +193,48 @@ export function Hero3DStage() {
               </span>
             ))}
           </h1>
-          <p data-cinema-item className="max-w-lg text-base text-chrome/80 md:text-lg will-change-transform">
+          <p data-cinema-item className="max-w-lg text-sm text-chrome/80 sm:text-base md:text-lg will-change-transform">
             {settings.hero_sub}
           </p>
 
-          <div data-cinema-item className="flex flex-wrap items-center gap-3 pt-1 will-change-transform">
+          <div data-cinema-item className="flex flex-wrap items-center gap-2.5 pt-1 md:gap-3 will-change-transform">
             {active && (
               <Magnetic>
                 <button
                   type="button"
                   aria-label={`Watch ${active.title.split("—")[0].trim()}`}
                   onClick={(e) => openPlayer(active, e.currentTarget)}
-                  className="btn btn-primary"
+                  className="btn btn-primary !px-4 !py-3 !text-[0.62rem] sm:!px-6 sm:!py-3.5 sm:!text-[0.7rem]"
                   data-cursor="play"
                 >
-                  <Play className="mr-1.5 size-4 fill-current" />
+                  <Play className="mr-1 size-3.5 fill-current" />
                   <RollText>{`Watch ${active.title.split("—")[0].trim()}`}</RollText>
                 </button>
               </Magnetic>
             )}
             <Magnetic>
-              <button type="button" aria-label={settings.hero_cta_primary ?? "Explore 3D archive"} onClick={() => scrollToTarget("#library")} className="btn btn-ghost">
+              <button type="button" aria-label={settings.hero_cta_primary ?? "Explore 3D archive"} onClick={() => scrollToTarget("#library")} className="btn btn-ghost !px-4 !py-3 !text-[0.62rem] sm:!px-6 sm:!py-3.5 sm:!text-[0.7rem]">
                 <RollText>{settings.hero_cta_primary ?? "Explore 3D archive"}</RollText>
               </button>
             </Magnetic>
             <Magnetic>
-              <button type="button" aria-label={settings.hero_cta_secondary ?? "Start a 3D project"} onClick={() => scrollToTarget("#contact")} className="btn btn-ghost !border-violet/50">
+              <button type="button" aria-label={settings.hero_cta_secondary ?? "Start a 3D project"} onClick={() => scrollToTarget("#contact")} className="btn btn-ghost hidden !border-violet/50 !px-5 !py-3.5 !text-[0.7rem] lg:inline-flex">
                 <RollText>{settings.hero_cta_secondary ?? "Start a 3D project"}</RollText>
               </button>
             </Magnetic>
           </div>
 
-          <p data-cinema-item className="flex items-center gap-2.5 text-sm text-ash will-change-transform">
+          <p data-cinema-item className="hidden items-center gap-2.5 text-sm text-ash sm:flex will-change-transform">
             <NavMark className="h-6 w-6" /> {settings.credit_line}
           </p>
         </div>
 
-        {/* Right: Scene Deck (softens while video plays cleanly, pops back to 100% on hover) */}
-        <div className="pointer-events-auto flex flex-col items-start gap-3 lg:items-end">
+        {/* Right: Scene Deck (clears on mobile in Cinema Focus so nothing overlaps the docked bar; softens on desktop) */}
+        <div className={`flex flex-col items-start gap-3 lg:items-end ${cleared && stageMode === "cinema" ? "max-lg:pointer-events-none" : "pointer-events-auto"}`}>
           {stageMode === "cinema" ? (
             <div
               data-cinema-deck
-              className="w-full max-w-md rounded-2xl border border-line/80 bg-void/70 p-4 backdrop-blur-xl transition-opacity duration-500 hover:!opacity-100"
+              className={`w-full max-w-md rounded-2xl border border-line/80 bg-void/70 p-3 backdrop-blur-xl transition-opacity duration-500 hover:!opacity-100 sm:p-4 ${cleared ? "max-lg:!opacity-0" : ""}`}
             >
               <div className="mb-3 flex items-center justify-between gap-2 text-xs">
                 <span className="font-label text-[0.55rem] uppercase tracking-[0.24em] text-magenta">
@@ -322,25 +322,25 @@ export function Hero3DStage() {
         <div
           data-cinema-dock
           style={{ opacity: 0, visibility: "hidden", transform: "translateY(14px)" }}
-          className="pointer-events-auto absolute bottom-16 left-[var(--gutter)] z-30 flex flex-wrap items-center gap-2 rounded-full border border-line/80 bg-void/75 px-3.5 py-2 backdrop-blur-xl shadow-2xl"
+          className="pointer-events-auto absolute bottom-14 left-[var(--gutter)] z-30 flex max-w-[calc(100vw-2*var(--gutter))] items-center gap-2 overflow-x-auto whitespace-nowrap rounded-full border border-line/80 bg-void/80 px-3 py-1.5 backdrop-blur-xl shadow-2xl sm:bottom-16 sm:gap-2.5 sm:px-4 sm:py-2"
         >
-          <span className="size-2 rounded-full bg-electric shadow-[0_0_10px_#2f6bff] animate-pulse" />
-          <span className="font-mono text-xs text-chrome">{active.title.split("—")[0].trim()}</span>
-          <span className="h-3.5 w-px bg-line" aria-hidden />
+          <span className="size-2 shrink-0 rounded-full bg-electric shadow-[0_0_10px_#2f6bff] animate-pulse" />
+          <span className="truncate font-mono text-xs text-chrome">{active.title.split("—")[0].trim()}</span>
+          <span className="h-3.5 w-px shrink-0 bg-line" aria-hidden />
           <button
             type="button"
             onClick={(e) => openPlayer(active, e.currentTarget)}
-            className="inline-flex items-center gap-1 font-label text-[0.56rem] uppercase tracking-[0.16em] text-electric hover:text-chrome"
+            className="inline-flex shrink-0 items-center gap-1 font-label text-[0.54rem] uppercase tracking-[0.14em] text-electric hover:text-chrome"
           >
-            <Play className="size-3 fill-current" /> Watch w/ Sound
+            <Play className="size-3 fill-current" /> Sound
           </button>
-          <span className="h-3.5 w-px bg-line" aria-hidden />
+          <span className="h-3.5 w-px shrink-0 bg-line" aria-hidden />
           <button
             type="button"
             onClick={() => showCopy(false)}
-            className="font-label text-[0.56rem] uppercase tracking-[0.16em] text-ash hover:text-chrome"
+            className="shrink-0 font-label text-[0.54rem] uppercase tracking-[0.14em] text-ash hover:text-chrome"
           >
-            Show Info
+            Info
           </button>
         </div>
       )}

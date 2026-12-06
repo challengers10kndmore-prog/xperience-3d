@@ -12,7 +12,7 @@ type Props = SVGProps<SVGSVGElement> & {
  * ring, blade-left, blade-right, word-xperience, word-game, rule-left, rule-right, tagline.
  */
 export const XperienceLogo = forwardRef<SVGSVGElement, Props>(function XperienceLogo(
-  { variant = "full", title = "Xperience", ...rest },
+  { variant = "full", title = "Xperience 3D", ...rest },
   ref,
 ) {
   const uid = useId().replace(/[:]/g, "");
@@ -78,12 +78,12 @@ export const XperienceLogo = forwardRef<SVGSVGElement, Props>(function Xperience
             style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 58, letterSpacing: "0.04em" }}>XPERIENCE</text>
           <line data-part="rule-left" x1="70" y1="486" x2="150" y2="486" stroke={`url(#${g("brand")})`} strokeWidth="2" />
           <text data-part="word-game" x="200" y="493" textAnchor="middle" fill="#E6E8EE"
-            style={{ fontFamily: "var(--font-label)", fontSize: 20, letterSpacing: "0.5em" }}>GAME</text>
+            style={{ fontFamily: "var(--font-label)", fontSize: 18, letterSpacing: "0.42em" }}>3D</text>
           <line data-part="rule-right" x1="250" y1="486" x2="330" y2="486" stroke={`url(#${g("brand")})`} strokeWidth="2" />
           <text data-part="tagline" x="200" y="536" textAnchor="middle" fill="#8F8BA3"
             style={{ fontFamily: "var(--font-label)", fontSize: 11, letterSpacing: "0.32em" }}>
-            <tspan data-part="tag-word">PLAY</tspan> <tspan data-part="tag-dot" fill="#C84BFF">·</tspan> <tspan data-part="tag-word">CONNECT</tspan>{" "}
-            <tspan data-part="tag-dot" fill="#C84BFF">·</tspan> <tspan data-part="tag-word">EVOLVE</tspan>
+            <tspan data-part="tag-word">MODEL</tspan> <tspan data-part="tag-dot" fill="#C84BFF">·</tspan> <tspan data-part="tag-word">LIGHT</tspan>{" "}
+            <tspan data-part="tag-dot" fill="#C84BFF">·</tspan> <tspan data-part="tag-word">RENDER</tspan>
           </text>
         </g>
       )}
